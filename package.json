@@ -1,0 +1,39 @@
+{
+  "name": "uiautomation",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha -r ts-node/register -r src/helper/env/env.config.ts -r src/hooks/hooks.ts \"tests/ui/**/*.spec.ts\"",
+    "test:ui": "mocha --timeout 60000 --reporter allure-mocha -r ts-node/register -r src/helper/env/env.config.ts --file src/hooks/hooks.ts \"tests/ui/**/*.spec.ts\"",
+    "test:api": "mocha --timeout 60000 --reporter allure-mocha -r ts-node/register -r src/helper/env/env.config.ts \"tests/api/**/*.spec.ts\"",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.0.3",
+    "@types/pg": "^8.16.0",
+    "ajv": "^8.17.1",
+    "allure-js-commons": "^3.4.3",
+    "allure-mocha": "^3.4.3",
+    "axios": "^1.13.2",
+    "chai": "^6.2.2",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "mocha": "^11.7.5",
+    "mocha-retry": "^0.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "winston": "^3.19.0"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}
+
